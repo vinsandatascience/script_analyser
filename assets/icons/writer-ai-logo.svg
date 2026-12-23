@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#191d28"/>
+      <stop offset="100%" stop-color="#0d1017"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="12" y1="10" x2="52" y2="54" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fbbf24"/>
+      <stop offset="50%" stop-color="#f97316"/>
+      <stop offset="100%" stop-color="#f43f5e"/>
+    </linearGradient>
+    <linearGradient id="nib" x1="22" y1="14" x2="42" y2="50" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fef3c7"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#bg)" stroke="url(#accent)" stroke-width="2.5"/>
+  <rect x="7" y="18" width="3" height="5" rx="1" fill="#f59e0b" fill-opacity="0.35"/>
+  <rect x="7" y="29.5" width="3" height="5" rx="1" fill="#f59e0b" fill-opacity="0.35"/>
+  <rect x="7" y="41" width="3" height="5" rx="1" fill="#f59e0b" fill-opacity="0.35"/>
+  <rect x="54" y="18" width="3" height="5" rx="1" fill="#f43f5e" fill-opacity="0.35"/>
+  <rect x="54" y="29.5" width="3" height="5" rx="1" fill="#f43f5e" fill-opacity="0.35"/>
+  <rect x="54" y="41" width="3" height="5" rx="1" fill="#f43f5e" fill-opacity="0.35"/>
+  <path d="M32 12L44 33L38 49H26L20 33L32 12Z" fill="url(#nib)" fill-opacity="0.95"/>
+  <path d="M32 12V32" stroke="#11141d" stroke-width="2.4" stroke-linecap="round"/>
+  <circle cx="32" cy="34" r="3.4" fill="#11141d"/>
+  <path d="M16 49H24L27.5 43L32 52L36.5 45L39.5 49H48" stroke="url(#accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M46 13L47.3 16.7L51 18L47.3 19.3L46 23L44.7 19.3L41 18L44.7 16.7L46 13Z" fill="#fbbf24"/>
+</svg>

@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WRITER AI — Screenplay Editor &amp; Analyzer</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="stylesheet" href="css/design-system.css" />
+  <link rel="stylesheet" href="css/components.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- CLEAN TOP NAVIGATION BAR -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="brand-lockup" id="brand-home-link" title="Go to Home">
+          <div class="brand-logo" id="brand-logo-slot"></div>
+          <span class="brand-name">WRITER AI</span>
+        </div>
+      </div>
+
+      <nav class="topbar-nav" aria-label="Main navigation">
+        <button class="nav-tab active" data-view="home">
+          <span id="nav-ico-home"></span>
+          <span class="tab-lbl">Home</span>
+        </button>
+        <button class="nav-tab" data-view="editor">
+          <span id="nav-ico-editor"></span>
+          <span class="tab-lbl">Editor</span>
+        </button>
+        <button class="nav-tab" data-view="dashboard">
+          <span id="nav-ico-graph"></span>
+          <span class="tab-lbl">Graphs</span>
+        </button>
+        <button class="nav-tab" data-view="issues">
+          <span id="nav-ico-issues"></span>
+          <span class="tab-lbl">Issues</span>
+          <span class="nav-badge" id="nav-issue-badge" style="display:none">0</span>
+        </button>
+      </nav>
+
+      <div class="topbar-right">
+        <button class="btn btn-secondary btn-sm" id="btn-open-chat" title="Ask WRITER AI about your script">
+          <span id="ico-chat"></span>
+          <span>Ask AI</span>
+        </button>
+        <button class="btn-analyze" id="btn-analyze" disabled title="Analyze your script for conflict, flaws, and slow parts">
+          <span id="ico-analyze"></span>
+          <span>Analyze Script</span>
+        </button>
+        <button class="btn-icon" id="btn-export-modal" title="Export script or report"></button>
+        <button class="btn-icon" id="btn-settings-modal" title="Settings &amp; icons"></button>
+      </div>
+    </header>
+
+    <!-- MAIN STAGE -->
+    <main class="main-stage">
+      <!-- VIEW 1: HOME / UPLOAD -->
+      <section class="view-panel active" id="view-home">
+        <div class="home-scroll">
+          <div class="home-inner" id="home-content"></div>
+        </div>
+      </section>
+
+      <!-- VIEW 2: CLEAN 2-COLUMN SCRIPT EDITOR -->
+      <section class="view-panel" id="view-editor">
+        <div id="editor-empty-state" style="display:none;height:100%;padding:40px 24px;"></div>
+        <div class="editor-layout" id="editor-workspace">
+          <aside class="scene-sidebar">
+            <div class="panel-header">
+              <div class="panel-title">
+                <span id="ico-scenes-title"></span>
+                <span id="scenes-sidebar-label">Scenes</span>
+              </div>
+              <button class="btn-icon" id="btn-add-scene" title="Add new scene"></button>
+            </div>
+            <div class="scene-list" id="scene-list"></div>
+            <div class="scene-sidebar-footer">
+              <button class="btn btn-secondary btn-sm" id="btn-add-scene-footer" style="width:100%"></button>
+              <button class="btn btn-ghost btn-sm" id="btn-upload-another" style="width:100%"></button>
+            </div>
+          </aside>
+
+          <div class="editor-center">
+            <div class="editor-toolbar">
+              <div class="format-pills" id="format-pills">
+                <button class="fmt-pill" data-type="heading">Heading</button>
+                <button class="fmt-pill" data-type="action">Action</button>
+                <button class="fmt-pill" data-type="character">Character</button>
+                <button class="fmt-pill" data-type="parenthetical">Direction</button>
+                <button class="fmt-pill" data-type="dialogue">Dialogue</button>
+                <button class="fmt-pill" data-type="transition">Transition</button>
+              </div>
+              <div style="display:flex;align-items:center;gap:6px;">
+                <button class="btn-icon" id="btn-undo" title="Undo"></button>
+                <button class="btn-icon" id="btn-redo" title="Redo"></button>
+                <button class="btn-icon" id="btn-toggle-paper" title="Toggle light or dark script page"></button>
+                <button class="btn btn-secondary btn-sm" id="btn-toggle-raw">Plain Text</button>
+              </div>
+            </div>
+
+            <div class="paper-scroll" id="paper-scroll">
+              <div class="script-paper" id="script-paper"></div>
+              <div class="raw-editor-wrap" id="raw-editor-wrap" style="display:none;">
+                <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+                  <span style="font-size:13px;color:var(--text-secondary);">Edit plain text below, then click <strong>Save Changes</strong>.</span>
+                  <div style="display:flex;gap:8px;">
+                    <button class="btn btn-ghost btn-sm" id="btn-raw-cancel">Cancel</button>
+                    <button class="btn btn-secondary btn-sm" id="btn-raw-apply" style="border-color:var(--brand);color:var(--brand);">Save Changes</button>
+                  </div>
+                </div>
+                <textarea class="raw-textarea" id="raw-textarea" spellcheck="true"></textarea>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 3: GRAPHS & SCORE -->
+      <section class="view-panel" id="view-dashboard">
+        <div class="dashboard-scroll">
+          <div class="dashboard-inner" id="dashboard-content"></div>
+        </div>
+      </section>
+
+      <!-- VIEW 4: ISSUES & FIX SUGGESTIONS -->
+      <section class="view-panel" id="view-issues">
+        <div class="issues-layout">
+          <div class="issues-inner" id="issues-content"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ANALYSIS PROGRESS OVERLAY -->
+  <div class="overlay-backdrop" id="agent-run-overlay">
+    <div class="agent-run-modal">
+      <div class="agent-spinner-head">
+        <div class="agent-orb" id="agent-orb-icon"></div>
+        <div>
+          <h3 style="font-family:var(--font-display);margin:0;font-size:18px;" id="progress-title">Analyzing Your Script…</h3>
+          <p style="margin:2px 0 0;font-size:12.5px;color:var(--text-secondary);" id="progress-sub">Checking conflict, flaws, pacing, and story strength</p>
+        </div>
+      </div>
+      <div class="agent-steps" id="agent-steps"></div>
+    </div>
+  </div>
+
+  <!-- PASTE STORY MODAL -->
+  <div class="overlay-backdrop" id="paste-modal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>Paste Your Script or Story</h3>
+        <button class="btn-icon" data-close="paste-modal" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <div style="display:grid;grid-template-columns:1.2fr 1fr;gap:10px;">
+          <div class="form-field">
+            <label for="imp-title">Script Title</label>
+            <input id="imp-title" class="form-input" placeholder="e.g., My Film" />
+          </div>
+          <div class="form-field">
+            <label for="imp-category">Category</label>
+            <select id="imp-category" class="form-input"></select>
+          </div>
+        </div>
+        <div class="form-field">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+            <label for="imp-genre">Genres (separate with / or , — e.g. Dark Comedy / Drama)</label>
+            <button type="button" class="btn btn-ghost btn-sm" id="btn-imp-suggest" style="color:var(--brand);padding:2px 8px;font-size:11.5px;">Auto-Suggest</button>
+          </div>
+          <input id="imp-genre" class="form-input" placeholder="Dark Comedy / Drama" />
+        </div>
+        <div class="form-field">
+          <label for="imp-text">Paste script text or story paragraphs</label>
+          <textarea id="imp-text" class="form-textarea" placeholder="Paste your screenplay or story here…&#10;&#10;INT. COFFEE SHOP - DAY&#10;Anna slams the envelope onto the table."></textarea>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-ghost" data-close="paste-modal">Cancel</button>
+        <button class="btn btn-secondary" id="btn-imp-load">Open in Editor</button>
+        <button class="btn-analyze" id="btn-imp-analyze">Open &amp; Analyze</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- UPLOAD AUTO-SUGGEST MODAL -->
+  <div class="overlay-backdrop" id="suggest-modal">
+    <div class="modal-card" style="max-width:560px;">
+      <div class="modal-head">
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span class="icon-badge agent" style="width:28px;height:28px;" id="suggest-modal-ico"></span>
+          <h3>Detected Genre &amp; Category</h3>
+        </div>
+        <button class="btn-icon" data-close="suggest-modal" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body" id="suggest-modal-body"></div>
+      <div class="modal-foot">
+        <button class="btn btn-ghost" id="btn-suggest-keep-mine">Keep My Pick</button>
+        <button class="btn-analyze" id="btn-suggest-apply">Analyze With Selection</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- EXPORT MODAL -->
+  <div class="overlay-backdrop" id="export-modal">
+    <div class="modal-card" style="max-width:490px;">
+      <div class="modal-head">
+        <h3>Export Script &amp; Report</h3>
+        <button class="btn-icon" data-close="export-modal" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body" id="export-modal-body"></div>
+      <div class="modal-foot">
+        <button class="btn btn-ghost" data-close="export-modal">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SETTINGS & ICONS MODAL -->
+  <div class="overlay-backdrop" id="settings-modal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>Settings &amp; Icon Set</h3>
+        <button class="btn-icon" data-close="settings-modal" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body" id="settings-modal-body"></div>
+      <div class="modal-foot">
+        <button class="btn btn-ghost" id="btn-clear-data" style="margin-right:auto;color:var(--conflict);">Clear Saved Scripts</button>
+        <button class="btn btn-ghost" data-close="settings-modal">Cancel</button>
+        <button class="btn btn-secondary" id="btn-save-settings" style="border-color:var(--brand);color:var(--brand);">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT DRAWER: AI CHAT -->
+  <div class="drawer-backdrop" id="drawer-backdrop"></div>
+  <aside class="agent-drawer" id="agent-drawer" aria-label="Ask WRITER AI">
+    <div class="panel-header" style="padding:14px 16px;">
+      <div class="card-title-group">
+        <div class="icon-badge agent" id="drawer-agent-icon"></div>
+        <div>
+          <h3 style="font-size:14.5px;">WRITER AI Assistant</h3>
+          <div class="card-sub" id="drawer-agent-mode">Built-in Story Analyzer</div>
+        </div>
+      </div>
+      <button class="btn-icon" id="btn-close-chat" aria-label="Close">✕</button>
+    </div>
+    <div class="chat-messages" id="chat-messages"></div>
+    <div class="quick-prompts" id="quick-prompts">
+      <button class="prompt-pill" data-q="Give me my overall score verdict">Overall score</button>
+      <button class="prompt-pill" data-q="Why does my screenplay lag?">Slow parts</button>
+      <button class="prompt-pill" data-q="Which scene has the weakest conflict?">Weakest scene</button>
+      <button class="prompt-pill" data-q="What are my top 3 flaws to fix?">Top 3 fixes</button>
+      <button class="prompt-pill" data-q="Check character dialogue balance">Characters</button>
+    </div>
+    <form class="chat-input-bar" id="chat-form">
+      <input id="chat-input" type="text" placeholder="Ask about your script…" autocomplete="off" />
+      <button class="btn-analyze" type="submit" style="padding:8px 14px;" id="chat-send-btn"></button>
+    </form>
+  </aside>
+
+  <!-- Hidden global file input for quick upload from Editor -->
+  <input type="file" id="global-file-input" accept=".pdf,.docx,.txt,.fountain,.md,.screenplay" style="display:none" />
+
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- Scripts (no built-in sample scripts!) -->
+  <script src="js/icons.js"></script>
+  <script src="js/categories.js"></script>
+  <script src="js/parser.js"></script>
+  <script src="js/analyzer.js"></script>
+  <script src="js/llm-agent.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/agent-chat.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

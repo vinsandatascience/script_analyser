@@ -1,0 +1,17 @@
+{
+  "name": "writer-ai",
+  "version": "1.0.0",
+  "description": "WRITER AI — Screenplay writer & AI evaluation agent with interactive graphs for Conflict, Flaws, Lags, and Score analysis.",
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "dev": "node server.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "mammoth": "^1.13.1",
+    "pdfjs-dist": "^6.5.438"
+  }
+}
