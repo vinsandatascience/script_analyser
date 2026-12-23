@@ -1,47 +1,158 @@
-# WRITER AI — Screenplay Studio & AI Evaluation Agent
+🎬 WRITER AI — Screenplay Studio & AI Evaluation Agent
 
-**WRITER AI** is a zero-dependency screenplay writer and deep click-to-analyze evaluation agent that scores your script across **Conflict**, **Flaws**, **Lags**, and **Pacing** with interactive SVG graphs and actionable rewrite decisions.
+Write. Analyze. Improve. Greenlight.
 
-## Core Features
+WRITER AI is a browser-based screenplay writing studio with an integrated AI evaluation system. It helps screenwriters write, analyze, and improve their scripts through structured editing, narrative analysis, interactive visualizations, and actionable rewrite suggestions.
 
-1. **Moderate-Feature Screenplay Editor**
-   - Structured screenplay blocks (`Heading`, `Action`, `Character`, `Parenthetical`, `Dialogue`, `Transition`)
-   - Smart keyboard shortcuts: `Enter` advances to the logical next element, `Tab` cycles element types, `Ctrl+Enter` runs AI evaluation
-   - **Raw Paste / Story Import**: Paste Fountain-formatted scripts OR plain story paragraphs — WRITER AI automatically parses them into scenes
-   - Scene Navigator with live status dots, conflict bars, reordering, delete, runtime & word counts
-   - Undo/Redo, light/dark script paper toggle, auto-save in `localStorage`
-   - Export `.fountain`, formatted `.txt`, Print/Save as PDF, Coverage Report `.md`, and telemetry `.json`
+✨ Key Features
 
-2. **Click-to-Analyze AI Evaluation Agent**
-   - 6-stage evaluation pipeline scanning:
-     - **Conflict** (external/internal opposition, reversals, stakes, ticking clocks, dialogue friction)
-     - **Flaws** (exposition dumps, passive protagonist, action walls, setup/payoff gaps, flat endings, character imbalance, slugline issues)
-     - **Lags** (dead zones across consecutive weak scenes, monologue drag, small talk filler, pacing drag)
-     - **Structure & Curve** (comparison against the classic Hollywood 3-Act tension arc)
-   - Weighted overall score (`0–100`), letter grade (`A+` to `F`), and Greenlight Verdict (`GREENLIGHT`, `CONSIDER`, `REWRITE`, `PASS / REWORK`)
-   - Works **100% locally offline** out of the box, with an optional **Gemini API Key** field in Settings for live LLM Q&A inside the Agent Chat drawer
+Screenplay Editor: Structured screenplay writing, scene management, Fountain import, auto-save, undo/redo, and runtime tracking.
 
-3. **Interactive Evaluation Graphs**
-   - Radial Overall Score Gauge with draft delta badge
-   - Conflict & Tension Arc vs Ideal 3-Act Curve (with shaded **Lag Dead Zones** & **Peak** pins)
-   - Pacing & Lag Heatmap by Scene
-   - 6-Axis Narrative Strength Radar
-   - Flaws & Flag Breakdown Donut + ranked category bars
-   - Character Voice & Tension Contribution chart
-   - Click any point or bar on a graph to inspect scene metrics and jump directly into the script
+AI Script Evaluation: Analyzes Conflict, Flaws, Lags, Pacing, Structure, and Character.
 
-4. **Decision Lab & Draft History**
-   - Filter issues by Conflict, Flaws, Lags, or Critical severity
-   - **What-If Score Simulator**: toggle proposed fixes to preview score lift before rewriting
-   - Track Accepted / Dismissed rewrite decisions
-   - Snapshot History chart comparing Draft 1 vs Draft 2 progression
+Interactive Dashboard: Visualizes screenplay scores, tension arcs, pacing, narrative strengths, and character contributions.
 
-5. **Custom WRITER AI Icon System**
-   - Located in `assets/icons/` (and `favicon.svg`), plus embedded crisply across the app:
-     - `writer-ai-logo.svg`
-     - `conflict.svg`, `flaws.svg`, `lags.svg`, `score.svg`, `agent.svg`, `pacing.svg`, `structure.svg`, `dialogue.svg`, `scene.svg`, `decision.svg`, `export.svg`
+Decision Lab: What-if score simulation, rewrite recommendations, and draft comparisons.
 
-## Running WRITER AI
+AI Agent Chat: Gemini-powered screenplay discussions with local evaluation support.
 
-- **Quickest:** Double-click `index.html` to open directly in any modern browser.
-- **Local Server:** Run `npm start` (or `node server.mjs`) and visit `http://localhost:4173`.
+Export Options: Export scripts as Fountain and TXT, generate PDF screenplays, Markdown reports, and JSON evaluation data.
+
+📊 Evaluation System
+
+WRITER AI evaluates screenplays across six dimensions:
+
+Dimension
+
+Purpose
+
+Conflict
+
+Measures dramatic opposition and tension
+
+Flaws
+
+Identifies narrative and structural weaknesses
+
+Lags
+
+Detects weak scenes and narrative slowdowns
+
+Structure
+
+Evaluates narrative progression and three-act structure
+
+Pacing
+
+Measures story flow and momentum
+
+Character
+
+Analyzes character development and contribution
+
+Evaluation Results:
+
+Weighted screenplay score (0–100)
+
+Letter grades (A+ to F)
+
+Greenlight verdict: GREENLIGHT, CONSIDER, REWRITE, or PASS / REWORK
+
+Actionable rewrite suggestions
+
+🛠️ Technology Stack
+
+Technology
+
+Purpose
+
+HTML5, CSS3, JavaScript
+
+Frontend
+
+Node.js
+
+Local server
+
+SVG
+
+Interactive visualizations
+
+LocalStorage
+
+Browser-based storage
+
+Google Gemini API
+
+Optional AI integration
+
+Fountain
+
+Screenplay format
+
+Git & GitHub
+
+Version control
+
+🚀 Getting Started
+
+Prerequisites
+
+Modern web browser
+
+Node.js installed
+
+Installation
+
+1. Clone the repository
+
+git clone https://github.com/vinsandatascience/script_analyser.git
+
+2. Navigate to the project directory
+
+cd script_analyser
+
+3. Start the application
+
+npm start
+
+Alternatively:
+
+node server.mjs
+
+4. Open in your browser
+
+http://localhost:4173
+
+You can also open index.html directly in a modern browser for standalone use.
+
+🔐 Gemini API Integration
+
+WRITER AI supports optional Google Gemini API integration for live AI-powered screenplay discussions.
+
+Open the application.
+
+Navigate to Settings.
+
+Enter your Gemini API key.
+
+Open the Agent Chat drawer.
+
+The screenplay editor and local evaluation pipeline work without an external API key.
+
+Security: Never commit API keys, credentials, or .env files to GitHub.
+
+🎯 Project Objective
+
+WRITER AI aims to make screenplay development more structured and analytical by combining a practical writing environment with screenplay evaluation tools.
+
+It enables writers to identify narrative weaknesses, understand pacing issues, evaluate character and conflict development, and make informed rewriting decisions.
+
+👨‍💻 Author
+
+Vinsan D
+B.Tech — Artificial Intelligence & Data Science
+
+GitHub: @vinsandatascience
+
+WRITER AI — Every screenplay has a story. Make yours stronger.
