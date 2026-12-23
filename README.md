@@ -1,158 +1,127 @@
-🎬 WRITER AI — Screenplay Studio & AI Evaluation Agent
 
-Write. Analyze. Improve. Greenlight.
+# 🎬 WRITER AI
 
-WRITER AI is a browser-based screenplay writing studio with an integrated AI evaluation system. It helps screenwriters write, analyze, and improve their scripts through structured editing, narrative analysis, interactive visualizations, and actionable rewrite suggestions.
+### Screenplay Studio & AI Evaluation Agent
 
-✨ Key Features
+**✍️ Write · 🔍 Analyze · 🚀 Improve · 🎯 Greenlight**
 
-Screenplay Editor: Structured screenplay writing, scene management, Fountain import, auto-save, undo/redo, and runtime tracking.
+</div>
 
-AI Script Evaluation: Analyzes Conflict, Flaws, Lags, Pacing, Structure, and Character.
+---
 
-Interactive Dashboard: Visualizes screenplay scores, tension arcs, pacing, narrative strengths, and character contributions.
+## 📖 About
 
-Decision Lab: What-if score simulation, rewrite recommendations, and draft comparisons.
+WRITER AI is an AI-powered screenplay writing studio designed to help writers create, analyze, and improve their screenplays through structured editing, intelligent evaluation, and interactive visualizations.
 
-AI Agent Chat: Gemini-powered screenplay discussions with local evaluation support.
+## ✨ Key Features
 
-Export Options: Export scripts as Fountain and TXT, generate PDF screenplays, Markdown reports, and JSON evaluation data.
+| 🔧 Feature | 📝 Description |
+|---|---|
+| ✍️ Screenplay Studio | Structured screenplay editor with scene management and auto-save. |
+| 🤖 AI Evaluation | Analyzes conflict, flaws, lags, pacing, structure, and character. |
+| 📊 Dashboard | Interactive graphs for screenplay scores, tension, and pacing. |
+| 🧪 Decision Lab | What-if score simulation and rewrite recommendations. |
+| 💬 AI Agent Chat | Gemini-powered screenplay discussions. |
+| 📤 Export & Reports | Export scripts as Fountain, TXT, PDF, Markdown, and JSON. |
 
-📊 Evaluation System
+## 📊 Evaluation System
 
 WRITER AI evaluates screenplays across six dimensions:
 
-Dimension
+- ⚔️ **Conflict** – Dramatic opposition and tension.
+- ⚠️ **Flaws** – Narrative and structural weaknesses.
+- 🐢 **Lags** – Weak scenes and storytelling slowdowns.
+- 🏗️ **Structure** – Narrative progression and three-act structure.
+- ⏱️ **Pacing** – Story flow and momentum.
+- 🎭 **Character** – Character development and contribution.
 
-Purpose
+### 🏆 Evaluation Results
 
-Conflict
+- 📈 Overall Score (0–100)
+- 🏅 Letter Grades (A+ to F)
+- 🟢 GREENLIGHT
+- 🟡 CONSIDER
+- 🟠 REWRITE
+- 🔴 PASS / REWORK
+- 💡 Actionable rewrite suggestions
 
-Measures dramatic opposition and tension
+## 🛠️ Technology Stack
 
-Flaws
+| 💻 Technology | ⚙️ Purpose |
+|---|---|
+| HTML5, CSS3, JavaScript | Frontend |
+| Node.js | Local Server |
+| SVG | Interactive Visualizations |
+| LocalStorage | Browser Storage |
+| Google Gemini API | AI Integration |
+| Fountain | Screenplay Format |
+| Git & GitHub | Version Control |
 
-Identifies narrative and structural weaknesses
+## 🚀 Getting Started
 
-Lags
+### 📌 Prerequisites
 
-Detects weak scenes and narrative slowdowns
+- Node.js
+- Modern web browser
 
-Structure
+### 📥 Installation
 
-Evaluates narrative progression and three-act structure
+**1️⃣ Clone the repository**
 
-Pacing
-
-Measures story flow and momentum
-
-Character
-
-Analyzes character development and contribution
-
-Evaluation Results:
-
-Weighted screenplay score (0–100)
-
-Letter grades (A+ to F)
-
-Greenlight verdict: GREENLIGHT, CONSIDER, REWRITE, or PASS / REWORK
-
-Actionable rewrite suggestions
-
-🛠️ Technology Stack
-
-Technology
-
-Purpose
-
-HTML5, CSS3, JavaScript
-
-Frontend
-
-Node.js
-
-Local server
-
-SVG
-
-Interactive visualizations
-
-LocalStorage
-
-Browser-based storage
-
-Google Gemini API
-
-Optional AI integration
-
-Fountain
-
-Screenplay format
-
-Git & GitHub
-
-Version control
-
-🚀 Getting Started
-
-Prerequisites
-
-Modern web browser
-
-Node.js installed
-
-Installation
-
-1. Clone the repository
-
+```bash
 git clone https://github.com/vinsandatascience/script_analyser.git
+```
 
-2. Navigate to the project directory
+**2️⃣ Navigate to the project directory**
 
+```bash
 cd script_analyser
+```
 
-3. Start the application
+**3️⃣ Install dependencies**
 
+```bash
+npm install
+```
+
+**4️⃣ Start the application**
+
+```bash
 npm start
+```
 
 Alternatively:
 
+```bash
 node server.mjs
+```
 
-4. Open in your browser
+**5️⃣ Open in your browser**
 
-http://localhost:4173
+🌐 http://localhost:4173
 
-You can also open index.html directly in a modern browser for standalone use.
+## 🤖 Gemini API Integration
 
-🔐 Gemini API Integration
+1. ⚙️ Open application settings.
+2. 🔑 Enter your Gemini API key.
+3. 💬 Open the AI Agent Chat.
+4. 🚀 Start discussing your screenplay.
 
-WRITER AI supports optional Google Gemini API integration for live AI-powered screenplay discussions.
+> 💡 Local screenplay editing and evaluation work without an external API key.
 
-Open the application.
+🔐 **Security:** Never commit API keys, credentials, or `.env` files to GitHub.
 
-Navigate to Settings.
+## 🎯 Project Objective
 
-Enter your Gemini API key.
+To transform traditional screenplay writing into a structured and analytical process by combining creative writing with AI-powered evaluation, helping writers identify weaknesses, improve storytelling, and make informed creative decisions.
 
-Open the Agent Chat drawer.
+## 👨‍💻 Author
 
-The screenplay editor and local evaluation pipeline work without an external API key.
+**Vinsan D**
 
-Security: Never commit API keys, credentials, or .env files to GitHub.
+🎓 B.Tech – Artificial Intelligence & Data Science
 
-🎯 Project Objective
+🐙 GitHub: [@vinsandatascience](https://github.com/vinsandatascience)
 
-WRITER AI aims to make screenplay development more structured and analytical by combining a practical writing environment with screenplay evaluation tools.
 
-It enables writers to identify narrative weaknesses, understand pacing issues, evaluate character and conflict development, and make informed rewriting decisions.
 
-👨‍💻 Author
-
-Vinsan D
-B.Tech — Artificial Intelligence & Data Science
-
-GitHub: @vinsandatascience
-
-WRITER AI — Every screenplay has a story. Make yours stronger.
